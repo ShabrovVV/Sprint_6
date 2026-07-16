@@ -1,0 +1,27 @@
+import allure
+from pages.base_page import BasePage
+from locators.main_page_locators import MainPageLocators
+
+class MainPage(BasePage):
+    
+    @allure.step("Открываем главную страницу Самоката")
+    def open_main_page(self):
+        self.driver.get("https://qa-mesto.praktikum-services.ru/") # Ссылка на Самокат будет вести сюда
+        
+    @allure.step("Принимаем куки, если баннер отображается")
+    def accept_cookies(self):
+        self.click_element(MainPageLocators.COOKIE_ACCEPT_BUTTON)
+
+    @allure.step("Скроллим до блока FAQ («Вопросы о важном»)")
+    def scroll_to_faq(self):
+        self.scroll_to_element(MainPageLocators.FAQ_BLOCK)
+
+    @allure.step("Кликаем по вопросу №{index}")
+    def click_faq_question(self, index):
+        locator = MainPageLocators.get_question_locator(index)
+        self.click_element(locator)
+
+    @allure.step("Получаем текст ответа №{index}")
+    def get_faq_answer_text(self, index):
+        locator = MainPageLocators.get_answer_locator(index)
+        return self.get_element_text(locator)
