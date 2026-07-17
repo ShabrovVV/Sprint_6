@@ -25,3 +25,12 @@ class MainPage(BasePage):
     def get_faq_answer_text(self, index):
         locator = MainPageLocators.get_answer_locator(index)
         return self.get_element_text(locator)
+    
+    @allure.step("Кликаем по верхней кнопке «Заказать» в шапке")
+    def click_header_order_button(self):
+        self.click_element(MainPageLocators.HEADER_ORDER_BUTTON)
+
+    @allure.step("Кликаем по нижней кнопке «Заказать»")
+    def click_bottom_order_button(self):
+        self.scroll_to_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
+        self.click_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
