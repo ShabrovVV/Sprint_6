@@ -34,3 +34,11 @@ class MainPage(BasePage):
     def click_bottom_order_button(self):
         self.scroll_to_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
         self.click_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
+
+    @allure.step("Кликаем на логотип «Самоката»")
+    def click_scooter_logo(self):
+        self.click_element(MainPageLocators.SCOOTER_LOGO)
+
+    @allure.step("Кликаем на логотип Яндекса")
+    def click_yandex_logo(self):
+        self.click_element(MainPageLocators.YANDEX_LOGO)
