@@ -21,7 +21,7 @@ class TestOrder:
         order_page = OrderPage(driver)
         
         # Шаг 1: Открываем сайт и принимаем куки
-        driver.get("https://qa-scooter.praktikum-services.ru/") # url Самоката
+        main_page.open_main_page()
         main_page.accept_cookies()
         
         # Шаг 2: Выбираем точку входа на основании параметров теста

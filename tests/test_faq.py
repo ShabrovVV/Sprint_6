@@ -24,7 +24,7 @@ class TestFaq:
         main_page = MainPage(driver)
         
         # Шаг 1: Открываем сайт Самоката
-        driver.get("https://qa-scooter.praktikum-services.ru/") # подставляем правильный урл Самоката
+        main_page.open_main_page()
         
         # Шаг 2: Принимаем куки, чтобы они не перекрывали элементы
         main_page.accept_cookies()
