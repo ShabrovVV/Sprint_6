@@ -1,12 +1,13 @@
 import allure
 from pages.base_page import BasePage
 from locators.main_page_locators import MainPageLocators
+from urls import Urls
 
 class MainPage(BasePage):
     
     @allure.step("Открываем главную страницу Самоката")
     def open_main_page(self):
-        self.driver.get("https://qa-mesto.praktikum-services.ru/") # Ссылка на Самокат будет вести сюда
+        self.open_page(Urls.SCOOTER_MAIN_PAGE)
         
     @allure.step("Принимаем куки, если баннер отображается")
     def accept_cookies(self):
